@@ -29,27 +29,8 @@ getKEGG <- function(org = 'hsa',
     stop(paste0('The categoty "',category, '" only support human...'))
   }
 
-  if(is.null(data_dir)){
-    data_dir <- tools::R_user_dir("geneset", which = "data")
-  }
-  sub_dir <- "/anno/kegg/"
-  data_dir <- paste0(data_dir, sub_dir)
-  make_dir(data_dir)
-
-  #--- download ---#
-  res <- list()
-  for(i in c("geneset","geneset_name")){
-    # i = 'geneset'
-    url <- paste0(web.url(),sub_dir,category,'/',org,"_",i,".fst")
-    destfile <- paste0(data_dir, "/", org, "_",i,".fst")
-    web_f_size <- check_web_size(url)
-    local_f_size <- file.size(destfile)
-    if(is.na(local_f_size)) local_f_size = 0
-
-    geneset_download(url, destfile, method = download.method,
-                     data_dir, web_f_size, local_f_size)
-    res[[i]] = suppressWarnings(fst::read.fst(destfile))
-  }
+  res <- read_gene_sets("kegg", file.path(category, org), data_dir, download.method,
+                        legacy_stem = org)
 
   #--- add org for other use ---#
   ensOrg_name <- ensOrg_name_data()

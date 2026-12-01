@@ -152,7 +152,8 @@ map_wiki_org <- function(org) {
     )
   }
 
-  org <- stringr::str_to_title(org)
+  latin <- gsub(" ", "_", orgs$latin_full_name, fixed = TRUE)
+  org <- latin[match(tolower(org), tolower(latin))]
 
   return(org)
 }
@@ -247,7 +248,8 @@ map_reactome_org <- function(org) {
     )
   }
 
-  org <- stringr::str_to_title(org)
+  latin <- gsub(" ", "_", orgs$latin_full_name, fixed = TRUE)
+  org <- latin[match(tolower(org), tolower(latin))]
 
   return(org)
 }

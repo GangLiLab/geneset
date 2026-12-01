@@ -39,40 +39,11 @@ getMesh <- function(org = 'human',
   if(!category %in% org_cates) stop(paste0('You have chosen organism "',org,'" and method "',met,
                                            '"\nNow please choose category from:\n', paste(org_cates,collapse = ' | ')))
 
-  if(is.null(data_dir)){
-    data_dir <- tools::R_user_dir("geneset", which = "data")
-  }
-  sub_dir <- "/anno/mesh/"
-  data_dir <- paste0(data_dir, sub_dir)
-  make_dir(data_dir)
-
-  #--- download ---#
-  res <- list()
-  # geneset
-  i = 'geneset'
-  url <- paste0(web.url(),sub_dir,org,"/",org,'_',method,'_',category,'_',i,".fst")
-  destfile <- paste0(data_dir, "/", org,'_',method,'_',category, "_",i,".fst")
-  web_f_size <- check_web_size(url)
-  local_f_size <- file.size(destfile)
-  if(is.na(local_f_size)) local_f_size = 0
-
-  geneset_download(url, destfile, method = download.method,
-                   data_dir, web_f_size, local_f_size)
-  res[[i]] = suppressWarnings(fst::read.fst(destfile)) %>%
-    dplyr::select(1,2) %>%
-    dplyr::arrange(1)
-
-  # geneset_name
-  n = 'geneset_name'
-  url <- paste0(web.url(),sub_dir,org,"/",org,"_",n,".fst")
-  destfile <- paste0(data_dir, "/", org,'_',n,".fst")
-  web_f_size <- check_web_size(url)
-  local_f_size <- file.size(destfile)
-  if(is.na(local_f_size)) local_f_size = 0
-
-  geneset_download(url, destfile, method = download.method,
-                   data_dir, web_f_size, local_f_size)
-  res[[n]] = suppressWarnings(fst::read.fst(destfile))
+  stem <- paste(org, method, category, sep = "_")
+  res <- read_gene_sets("mesh", file.path(org, stem), data_dir, download.method,
+                        name_stem = file.path(org, org), legacy_stem = stem,
+                        legacy_name_stem = org)
+  res[["geneset"]] <- dplyr::arrange(dplyr::select(res[["geneset"]], 1, 2), 1)
 
   #--- add org for other use ---#
   ensOrg_name <- ensOrg_name_data()

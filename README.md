@@ -210,3 +210,33 @@ geneset is licensed under [GPL-3](LICENSE.md).
 [![WeChat](https://img.shields.io/badge/follow%20me%20on-WeChat-orange.svg)](https://genekitr.online/img/bioinfoplanet.png)
 
 ![Repository activity](https://repobeats.axiom.co/api/embed/1398fe8b05f49210229b9c8bca9b50a59337a7f7.svg "Repobeats analytics image")
+
+## Annotation versions
+
+GO for human, mouse and rat, WikiPathways, Reactome, and human HPO use versioned
+annotation snapshots when available. Existing GO species outside those three
+continue to use the legacy archive. A getter prints the date and version it
+actually used. Its result includes an "annotation" attribute with the same
+information and upstream provenance for published snapshots.
+
+    sets <- geneset::getWiki("human")
+    attr(sets, "annotation")
+    options(geneset.annotation_versions = c(wikipathway = "<YYYY-MM-DD>-<version>"))
+
+The date is the snapshot build date. The version represents the content and
+stays fixed when the underlying files are identical. A new R session checks
+for updates on the first lookup for each source. A failed refresh can use a
+verified local release. Legacy OSS files have no release metadata. Set
+"geneset.annotation_message" to FALSE to suppress the messages. Use
+"geneset.annotation_url" to select a staging or mirror endpoint.
+
+    phenotype_sets <- geneset::getHgDisease("hpo")
+
+The HPO gene sets are grouped by human phenotype ID and contain NCBI Gene IDs.
+This product uses the Human Phenotype Ontology. The version is displayed
+when the data are loaded. Please cite Köhler et al.,
+*The Human Phenotype Ontology project*, doi:10.1093/nar/gkt1026.
+The official release tag is recorded in the annotation attribute.
+
+Maintainers can find the upstream source audit and OSS setup in
+[tools/annotations/README.md](tools/annotations/README.md).
