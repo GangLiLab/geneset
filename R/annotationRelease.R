@@ -90,7 +90,7 @@ read_annotation_release <- function(index, paths, base_url, cache_dir, method,
 
 versioned_gene_sets <- function(source, paths, data_dir, method) {
   if (!source %in% managed_annotations) return(NULL)
-  endpoint <- getOption("geneset.annotation_url", paste0(web.url(), "/anno/geneset/v1"))
+  endpoint <- getOption("geneset.annotation_url", paste0(web.url(), "/anno/geneset/v1/staging"))
   if (!is.character(endpoint) || length(endpoint) != 1L || is.na(endpoint) ||
       !grepl("^https://[^/?#[:space:]]+(/[^?#[:space:]]*)?$", endpoint)) {
     stop("'geneset.annotation_url' must be an HTTPS base URL.", call. = FALSE)
