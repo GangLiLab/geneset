@@ -4,18 +4,18 @@
 \alias{getHgDisease}
 \title{Get HgDisease geneset and geneset_name
 Human disease gene sets from Disease Ontology (DO),DisGeNET,
-Network of Cancer Gene (NCG) version 6 and v7, and covid19-specific.
+Network of Cancer Genes (NCG) versions 6 and 7, COVID-19, and the Human Phenotype Ontology (HPO).
 Geneset is a data.frame of 2 columns with term id and gene id;
 Geneset_name is a data.frame of 2 columns with term id and term description}
 \usage{
 getHgDisease(
-  source = c("do", "disgenet", "ncg_v7", "ncg_v6", "covid19"),
+  source = c("do", "disgenet", "ncg_v7", "ncg_v6", "covid19", "hpo"),
   download.method = NULL,
   data_dir = NULL
 )
 }
 \arguments{
-\item{source}{Choose from 'do','ncg_v7','ncg_v6','disgenet','covid19'.}
+\item{source}{Choose from 'do','ncg_v7','ncg_v6','disgenet','covid19','hpo'.}
 
 \item{download.method}{"auto" (as default if NULL), "wininet" (for windows)}
 
@@ -27,7 +27,7 @@ A list.
 \description{
 Get HgDisease geneset and geneset_name
 Human disease gene sets from Disease Ontology (DO),DisGeNET,
-Network of Cancer Gene (NCG) version 6 and v7, and covid19-specific.
+Network of Cancer Genes (NCG) versions 6 and 7, COVID-19, and the Human Phenotype Ontology (HPO).
 Geneset is a data.frame of 2 columns with term id and gene id;
 Geneset_name is a data.frame of 2 columns with term id and term description
 }

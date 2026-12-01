@@ -26,27 +26,8 @@ getGO <- function(org = "human",
   #   stop('Please choose "ont" from "bp", "cc" or "mf".')
   org <- map_go_org(org)
 
-  if(is.null(data_dir)){
-    data_dir <- tools::R_user_dir("geneset", which = "data")
-  }
-  sub_dir <- "/anno/go/"
-  data_dir <- paste0(data_dir, sub_dir)
-  make_dir(data_dir)
-
-  #--- download ---#
-  res <- list()
-  for(i in c("geneset","geneset_name")){
-    # i = 'geneset'
-    url <- paste0(web.url(),sub_dir,ont,'/',org,'_',ont,"_",i,".fst")
-    destfile <- paste0(data_dir, "/", org, "_",ont,"_",i,".fst")
-    web_f_size <- check_web_size(url)
-    local_f_size <- file.size(destfile)
-    if(is.na(local_f_size)) local_f_size = 0
-
-    geneset_download(url, destfile, method = download.method,
-                     data_dir, web_f_size, local_f_size)
-    res[[i]] = suppressWarnings(fst::read.fst(destfile))
-  }
+  res <- read_gene_sets("go", file.path(ont, paste0(org, "_", ont)), data_dir, download.method,
+                        legacy_stem = paste0(org, "_", ont))
 
   #--- add org for other use ---#
   ensOrg_name <- ensOrg_name_data()

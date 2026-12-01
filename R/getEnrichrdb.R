@@ -28,27 +28,8 @@ getEnrichrdb <- function(org = c('human','fly','yeast','worm','zebrafish'),
     dplyr::pull(library)
   if(! library %in% libs) stop('Please choose gene set library from: `enrichr_metadata`')
 
-  if(is.null(data_dir)){
-    data_dir <- tools::R_user_dir("geneset", which = "data")
-  }
-  sub_dir <- "/anno/enrichrdb/"
-  data_dir <- paste0(data_dir, sub_dir)
-  make_dir(data_dir)
-
-  #--- download ---#
-  res <- list()
-  for(i in c("geneset")){
-    # i = 'geneset'
-    url <- paste0(web.url(),sub_dir, org,"/",library,"_",i,".fst")
-    destfile <- paste0(data_dir, "/", org, "_",library,"_",i,".fst")
-    web_f_size <- check_web_size(url)
-    local_f_size <- file.size(destfile)
-    if(is.na(local_f_size)) local_f_size = 0
-
-    geneset_download(url, destfile, method = download.method,
-                     data_dir, web_f_size, local_f_size)
-    res[[i]] = suppressWarnings(fst::read.fst(destfile))
-  }
+  res <- read_gene_sets("enrichrdb", file.path(org, library), data_dir, download.method,
+                        legacy_stem = paste0(org, "_", library), parts = "geneset")
 
   res[['geneset_name']] <- NA
 

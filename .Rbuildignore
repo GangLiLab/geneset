@@ -7,3 +7,5 @@
 ^pkgdown$
 ^CRAN-RELEASE$
 ^cran-comments\.md$
+^\.github$
+^tools/annotations$
