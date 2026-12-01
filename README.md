@@ -214,8 +214,8 @@ geneset is licensed under [GPL-3](LICENSE.md).
 ## Annotation versions
 
 GO for human, mouse and rat, WikiPathways, Reactome, and human HPO use versioned
-annotation snapshots when available. Existing GO species outside those three
-continue to use the legacy archive. A getter prints the date and version it
+annotation snapshots from the public OSS staging endpoint by default. Existing
+GO species outside those three continue to use the legacy archive. A getter prints the date and version it
 actually used. Its result includes an "annotation" attribute with the same
 information and upstream provenance for published snapshots.
 
@@ -228,7 +228,7 @@ stays fixed when the underlying files are identical. A new R session checks
 for updates on the first lookup for each source. A failed refresh can use a
 verified local release. Legacy OSS files have no release metadata. Set
 "geneset.annotation_message" to FALSE to suppress the messages. Use
-"geneset.annotation_url" to select a staging or mirror endpoint.
+"geneset.annotation_url" to select a different endpoint.
 
     phenotype_sets <- geneset::getHgDisease("hpo")
 

@@ -45,19 +45,16 @@ Actions**.
 | GENESET_OSS_OIDC_PROVIDER_ARN | ARN of the GitHub OIDC provider |
 | GENESET_OSS_PUBLISH_PREFIX | "anno/geneset/v1/staging" for the initial publication |
 
-Run **Refresh geneset annotations** on "master". Then test a development
-installation using the staging URL.
+Run **Refresh geneset annotations** on "master". The R client uses the
+staging URL by default, so a new installation can query it directly.
 
-    options(geneset.annotation_url = paste0(
-      "https://genekitr-china.oss-accelerate.aliyuncs.com/",
-      "anno/geneset/v1/staging"
-    ))
     geneset::getWiki("human")
     geneset::getHgDisease("hpo")
 
 For production, grant corresponding access to "anno/geneset/v1/*" and set
-"GENESET_OSS_PUBLISH_PREFIX" to "anno/geneset/v1". That is the default R
-endpoint. File paths under "releases/<date>-<version>/" can be used to reproduce
+"GENESET_OSS_PUBLISH_PREFIX" to "anno/geneset/v1". After verifying the first
+production publication, update the R default endpoint to the production path.
+File paths under "releases/<date>-<version>/" can be used to reproduce
 a result with "geneset.annotation_versions".
 
 Build a local candidate using Python 3.10 or later and R with the "fst"

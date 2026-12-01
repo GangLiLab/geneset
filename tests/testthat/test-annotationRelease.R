@@ -1,8 +1,7 @@
 test_that("GO uses a verified release and falls back as a complete set", {
-  base_url <- "https://example.invalid/geneset"
   cache <- withr::local_tempdir()
   remote <- withr::local_tempdir()
-  withr::local_options(geneset.annotation_url = base_url)
+  withr::local_options(geneset.annotation_url = NULL)
 
   paths <- c("mf/human_mf_geneset.fst", "mf/human_mf_geneset_name.fst")
   dir.create(file.path(remote, "mf"))
@@ -14,8 +13,12 @@ test_that("GO uses a verified release and falls back as a complete set", {
                 version = "0123456789ab", files = as.list(stats::setNames(
                   vapply(file.path(remote, paths), annotation_sha256, character(1)), paths)))
   current <- index
+  index_url <- NULL
   local_mocked_bindings(
-    fetch_annotation_index = function(url, source) current,
+    fetch_annotation_index = function(url, source) {
+      index_url <<- url
+      current
+    },
     geneset_download = function(url, destfile, data_dir, ...) {
       relative <- sub("^.*/releases/[^/]+/", "", url)
       file.copy(file.path(remote, relative), destfile)
@@ -23,6 +26,10 @@ test_that("GO uses a verified release and falls back as a complete set", {
   )
 
   expect_message(found <- getGO("human", "mf", data_dir = cache), "2026-12-01-0123456789ab")
+  expect_identical(index_url, paste0(
+    "https://genekitr-china.oss-accelerate.aliyuncs.com/",
+    "anno/geneset/v1/staging/go/latest.json"
+  ))
   expect_identical(found$geneset, table)
   expect_identical(found$geneset_name, names)
   expect_identical(found$type, "mf")
