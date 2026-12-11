@@ -1,5 +1,9 @@
 # geneset
 
+> [!IMPORTANT]
+> **This repository is retained as an archive.**
+> All future releases and updates will be published at [reedliu/geneset](https://github.com/reedliu/geneset).
+
 [![CRAN version](https://www.r-pkg.org/badges/version/geneset)](https://cran.r-project.org/package=geneset) [![Development version](https://img.shields.io/badge/devel%20version-0.2.8-green.svg)](https://github.com/GangLiLab/geneset) [![Total downloads](https://cranlogs.r-pkg.org/badges/grand-total/geneset?color=orange)](https://cran.r-project.org/package=geneset) [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html)
 
 **geneset** is an R package for retrieving gene sets from public databases for enrichment analysis. It provides a consistent interface across multiple databases and supports both model and non-model organisms.
